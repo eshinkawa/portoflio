@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sparkweb Digital Solutions | Software Engineering</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIÁVEIS E RESET --- */
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #151b2b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --gradient: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+            --nav-height: 80px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden; /* Evita scroll horizontal no mobile */
+        }
+
+        h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; color: var(--text-primary); }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* --- UTILITÁRIOS --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        .section-title { font-size: 2.5rem; margin-bottom: 1rem; text-align: center; }
+        .section-subtitle { text-align: center; color: var(--text-secondary); margin-bottom: 4rem; font-size: 1.1rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+        
+        .btn { display: inline-block; padding: 12px 30px; border-radius: 50px; font-weight: 600; cursor: pointer; border: none; font-size: 1rem; }
+        .btn-primary { background: var(--gradient); color: #fff; box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(56, 189, 248, 0.5); }
+        .btn-outline { border: 2px solid var(--accent); color: var(--accent); margin-left: 10px; }
+        .btn-outline:hover { background: var(--accent); color: #fff; }
+
+        /* --- HEADER & NAV --- */
+        header { position: fixed; top: 0; width: 100%; height: var(--nav-height); padding: 0; z-index: 1000; transition: 0.4s; display: flex; align-items: center; }
+        header.scrolled { background-color: rgba(11, 15, 25, 0.95); backdrop-filter: blur(10px); box-shadow: 0 2px 20px rgba(0,0,0,0.2); }
+        
+        nav { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+        .logo { font-size: 1.5rem; font-weight: 700; font-family: 'Space Grotesk', sans-serif; z-index: 1001; }
+        .logo span { color: var(--accent); }
+        
+        /* Desktop Nav */
+        .nav-right { display: flex; align-items: center; gap: 30px; }
+        .nav-links { display: flex; gap: 30px; align-items: center; }
+        .nav-links a { font-size: 0.95rem; color: var(--text-secondary); font-weight: 500; }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* Language Switcher */
+        .lang-switch { display: flex; gap: 10px; border-left: 1px solid #334155; padding-left: 20px; align-items: center; }
+        .lang-btn { background: none; border: none; color: var(--text-secondary); cursor: pointer; font-weight: 600; font-size: 0.9rem; transition: 0.3s; padding: 5px; }
+        .lang-btn:hover { color: #fff; }
+        .lang-btn.active { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+
+        /* Mobile Menu Button (Hamburger) */
+        .mobile-menu-btn { display: none; font-size: 1.5rem; color: var(--text-primary); background: none; border: none; cursor: pointer; z-index: 1001; }
+
+        /* Mobile Nav Overlay */
+        .mobile-nav-overlay {
+            position: fixed; top: 0; right: -100%; width: 100%; height: 100vh;
+            background: var(--bg-color); display: flex; flex-direction: column;
+            justify-content: center; align-items: center; transition: 0.4s ease-in-out;
+            z-index: 1000; padding: 20px;
+        }
+        .mobile-nav-overlay.active { right: 0; }
+        .mobile-nav-overlay .nav-links { flex-direction: column; font-size: 1.5rem; gap: 40px; margin-bottom: 40px; }
+        .mobile-nav-overlay .nav-links a { font-size: 1.5rem; }
+        .mobile-nav-overlay .lang-switch { border-left: none; padding-left: 0; justify-content: center; }
+
+        /* --- HERO --- */
+        .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; background: radial-gradient(circle at top center, #1e293b 0%, var(--bg-color) 70%); padding-top: 80px; padding-bottom: 40px; }
+        .hero-content h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 1.5rem; padding: 0 10px; }
+        .hero-content h1 span { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-content p { font-size: 1.2rem; color: var(--text-secondary); max-width: 700px; margin: 0 auto 2.5rem; padding: 0 20px; }
+        .cta-group { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; }
+
+        /* --- SECTIONS --- */
+        .clients { padding: 40px 0; background-color: var(--card-bg); border-top: 1px solid #1e293b; border-bottom: 1px solid #1e293b; }
+        .clients-grid { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px 40px; opacity: 0.6; }
+        .client-name { font-size: 1rem; font-weight: 700; font-family: 'Space Grotesk', sans-serif; color: var(--text-secondary); white-space: nowrap; }
+
+        .services { padding: 80px 0; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .service-card { background: var(--card-bg); padding: 30px; border-radius: 16px; border: 1px solid #1e293b; transition: 0.3s; height: 100%; }
+        .service-card:hover { border-color: var(--accent); transform: translateY(-5px); }
+        .service-icon { font-size: 2rem; color: var(--accent); margin-bottom: 20px; }
+
+        .projects { padding: 80px 0; background-color: #0f1420; }
+        .project-card { display: grid; grid-template-columns: 1fr 1.5fr; background: var(--card-bg); border-radius: 20px; overflow: hidden; margin-bottom: 50px; border: 1px solid #1e293b; }
+        .project-info { padding: 40px; display: flex; flex-direction: column; justify-content: center; }
+        .project-role { color: var(--accent); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; margin-bottom: 15px; letter-spacing: 1px; }
+        .project-visual { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); display: flex; align-items: center; justify-content: center; min-height: 300px; }
+        .placeholder-img { width: 80%; height: 60%; background: rgba(255,255,255,0.05); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.1); font-size: 3rem; border: 2px dashed rgba(255,255,255,0.1); }
+        
+        .tech-stack { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+        .tech-tag { background: rgba(56, 189, 248, 0.1); color: var(--accent); padding: 5px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+
+        .contact { padding: 80px 0; text-align: center; }
+        .contact-box { background: linear-gradient(135deg, #151b2b 0%, #1e293b 100%); padding: 50px 20px; border-radius: 20px; border: 1px solid #334155; }
+        .social-links { display: flex; justify-content: center; gap: 20px; margin-top: 30px; }
+        .social-icon { width: 50px; height: 50px; border-radius: 50%; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+        
+        footer { padding: 30px 0; text-align: center; border-top: 1px solid #1e293b; color: var(--text-secondary); font-size: 0.9rem; }
+
+        /* --- MEDIA QUERIES (MOBILE READY) --- */
+        @media (max-width: 992px) {
+            .hero-content h1 { font-size: 3rem; }
+            .project-card { grid-template-columns: 1fr; } /* Empilha imagem e texto no tablet */
+            .project-visual { min-height: 250px; order: -1; } /* Imagem vai para cima */
+        }
+
+        @media (max-width: 768px) {
+            /* Navegação */
+            .nav-right { display: none; } /* Esconde menu desktop */
+            .mobile-menu-btn { display: block; } /* Mostra Hambúrguer */
+            
+            /* Tipografia */
+            .hero-content h1 { font-size: 2.5rem; }
+            .section-title { font-size: 2rem; }
+            
+            /* Layout */
+            .hero { padding-top: 100px; }
+            .btn { width: 100%; text-align: center; margin-left: 0 !important; margin-bottom: 10px; } /* Botões full width */
+            .cta-group { flex-direction: column; width: 100%; max-width: 300px; margin: 0 auto; }
+            
+            .project-info { padding: 30px 20px; }
+            .project-desc { font-size: 0.95rem; }
+            
+            .contact-box { padding: 40px 20px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 { font-size: 2rem; }
+            .hero-content p { font-size: 1rem; }
+            .section-title { font-size: 1.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">Sparkweb<span>.</span></a>
+                
+                <div class="nav-right">
+                    <ul class="nav-links">
+                        <li><a href="#services" data-i18n="nav_services">Serviços</a></li>
+                        <li><a href="#projects" data-i18n="nav_cases">Cases</a></li>
+                        <li><a href="#experience" data-i18n="nav_exp">Experiência</a></li>
+                        <li><a href="#contact" class="btn btn-primary" style="padding: 8px 20px; font-size: 0.9rem;" data-i18n="nav_contact">Contato</a></li>
+                    </ul>
+                    <div class="lang-switch">
+                        <button class="lang-btn active" onclick="setLanguage('pt')">PT</button>
+                        <button class="lang-btn" onclick="setLanguage('en')">EN</button>
+                    </div>
+                </div>
+
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="mobile-nav-overlay" id="mobileNav">
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()" style="position: absolute; top: 25px; right: 20px; display: block;">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <ul class="nav-links">
+            <li><a href="#services" onclick="toggleMobileMenu()" data-i18n="nav_services">Serviços</a></li>
+            <li><a href="#projects" onclick="toggleMobileMenu()" data-i18n="nav_cases">Cases</a></li>
+            <li><a href="#experience" onclick="toggleMobileMenu()" data-i18n="nav_exp">Experiência</a></li>
+            <li><a href="#contact" onclick="toggleMobileMenu()" data-i18n="nav_contact" style="color: var(--accent);">Contato</a></li>
+        </ul>
+
+        <div class="lang-switch">
+            <button class="lang-btn active" onclick="setLanguage('pt')">PT</button>
+            <button class="lang-btn" onclick="setLanguage('en')">EN</button>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1 data-i18n="hero_title">Engenharia de Software <br><span>Mobile & Web</span> de Alto Nível.</h1>
+            <p data-i18n="hero_desc">Especialistas em React Native, Arquitetura Offline-First e Soluções Escaláveis para startups e grandes corporações.</p>
+            
+            <div class="cta-group">
+                <a href="#projects" class="btn btn-primary" data-i18n="btn_projects">Ver Projetos</a>
+                <a href="#contact" class="btn btn-outline" data-i18n="btn_talk">Fale Conosco</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="clients" id="experience">
+        <div class="container">
+            <p style="text-align:center; margin-bottom: 20px; font-size: 0.8rem; color: #64748b; letter-spacing: 1px;" data-i18n="exp_title">EXPERIÊNCIA COMPROVADA EM</p>
+            <div class="clients-grid">
+                <span class="client-name">NUBANK</span>
+                <span class="client-name">MASTERCARD</span>
+                <span class="client-name">GLOBO</span>
+                <span class="client-name">RAKUTEN KOBO</span>
+                <span class="client-name">HOUSECALL PRO</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title" data-i18n="serv_title">O Que Entregamos</h2>
+            <p class="section-subtitle" data-i18n="serv_sub">Combinamos mais de 10 anos de experiência técnica com foco em crescimento e usabilidade.</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fa-solid fa-mobile-screen service-icon"></i>
+                    <h3 data-i18n="serv1_title">Desenvolvimento Mobile</h3>
+                    <p data-i18n="serv1_desc">Apps nativos de alta performance usando React Native e Flutter. Especialidade em ecossistema Expo e integrações complexas.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fa-solid fa-database service-icon"></i>
+                    <h3 data-i18n="serv2_title">Arquitetura Offline-First</h3>
+                    <p data-i18n="serv2_desc">Sistemas robustos que funcionam sem internet. Sincronização local usando SQLite, WatermelonDB e Clean Architecture.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fa-solid fa-chart-line service-icon"></i>
+                    <h3 data-i18n="serv3_title">Web & Growth Engineering</h3>
+                    <p data-i18n="serv3_desc">Aplicações ReactJS focadas em conversão, funis de growth e otimização de performance para aquisição de usuários.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="projects" id="projects">
+        <div class="container">
+            <h2 class="section-title" data-i18n="proj_title">Cases Selecionados</h2>
+            <p class="section-subtitle" data-i18n="proj_sub">Soluções técnicas para problemas reais de negócio.</p>
+
+            <div class="project-card">
+                <div class="project-info">
+                    <span class="project-role" data-i18n="case1_role">Wellness & Arquitetura</span>
+                    <h3 data-i18n="case1_title">HUA App - Migração Offline</h3>
+                    <p class="project-desc" data-i18n="case1_desc">
+                        Liderança na migração de arquitetura para permitir funcionamento 100% offline. 
+                        Implementação de sincronização híbrida mantendo autenticação segura via Supabase.
+                    </p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">React Native</span>
+                        <span class="tech-tag">SQLite</span>
+                        <span class="tech-tag">Supabase</span>
+                        <span class="tech-tag">Drizzle</span>
+                    </div>
+                </div>
+                <div class="project-visual">
+                    <div class="placeholder-img"><i class="fa-solid fa-heart-pulse"></i></div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-info">
+                    <span class="project-role" data-i18n="case2_role">Enterprise & Clean Arch</span>
+                    <h3 data-i18n="case2_title">ACSAK - Manuais Técnicos</h3>
+                    <p class="project-desc" data-i18n="case2_desc">
+                        Reconstrução de manuais legados em HTML para uma experiência mobile moderna via Expo. 
+                        Uso rigoroso de Clean Architecture para testabilidade.
+                    </p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Expo Router</span>
+                        <span class="tech-tag">TypeScript</span>
+                        <span class="tech-tag">Clean Arch</span>
+                    </div>
+                </div>
+                <div class="project-visual">
+                    <div class="placeholder-img"><i class="fa-solid fa-book"></i></div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-info">
+                    <span class="project-role" data-i18n="case3_role">Fintech & Escala</span>
+                    <h3 data-i18n="case3_title">Nubank - Lending Squad</h3>
+                    <p class="project-desc" data-i18n="case3_desc">
+                        Atuação no squad de empréstimos impactando 40 milhões de clientes. 
+                        Participação na migração estratégica para Flutter, melhorando a performance.
+                    </p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">React Native</span>
+                        <span class="tech-tag">Flutter</span>
+                        <span class="tech-tag">Clojure</span>
+                    </div>
+                </div>
+                <div class="project-visual">
+                    <div class="placeholder-img"><i class="fa-solid fa-building-columns"></i></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-box">
+                <h2 class="section-title" data-i18n="contact_title">Vamos Conversar?</h2>
+                <p style="color: #94a3b8; margin-bottom: 30px;" data-i18n="contact_sub">
+                    Disponível para projetos desafiadores que exigem senioridade.
+                </p>
+                <a href="mailto:eshinkawa@gmail.com" class="btn btn-primary">
+                    <i class="fa-regular fa-envelope" style="margin-right: 10px;"></i>
+                    eshinkawa@gmail.com
+                </a>
+
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/eshinkawa" target="_blank" class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" class="social-icon"><i class="fa-brands fa-github"></i></a>
+                </div>
+                <p style="margin-top: 20px; font-size: 0.8rem; color: #475569;" data-i18n="footer_loc">Baseado em São Paulo, SP</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Sparkweb Digital Solutions.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle Mobile Menu
+        function toggleMobileMenu() {
+            const nav = document.getElementById('mobileNav');
+            nav.classList.toggle('active');
+            
+            // Bloqueia o scroll do body quando menu está aberto
+            if(nav.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Scroll Effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 20) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                // Offset para compensar o Header fixo
+                const headerOffset = 80;
+                const elementPosition = targetElement.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: "smooth"
+                });
+            });
+        });
+
+        // TRANSLATION LOGIC
+        const translations = {
+            'pt': {
+                'nav_services': 'Serviços',
+                'nav_cases': 'Cases',
+                'nav_exp': 'Experiência',
+                'nav_contact': 'Contato',
+                'hero_title': 'Engenharia de Software <br><span>Mobile & Web</span> de Alto Nível.',
+                'hero_desc': 'Especialistas em React Native, Arquitetura Offline-First e Soluções Escaláveis para startups e grandes corporações.',
+                'btn_projects': 'Ver Projetos',
+                'btn_talk': 'Fale Conosco',
+                'exp_title': 'EXPERIÊNCIA COMPROVADA EM',
+                'serv_title': 'O Que Entregamos',
+                'serv_sub': 'Combinamos mais de 10 anos de experiência técnica com foco em crescimento e usabilidade.',
+                'serv1_title': 'Desenvolvimento Mobile',
+                'serv1_desc': 'Apps nativos de alta performance usando React Native e Flutter. Especialidade em ecossistema Expo e integrações complexas.',
+                'serv2_title': 'Arquitetura Offline-First',
+                'serv2_desc': 'Sistemas robustos que funcionam sem internet. Sincronização local usando SQLite, WatermelonDB e Clean Architecture.',
+                'serv3_title': 'Web & Growth Engineering',
+                'serv3_desc': 'Aplicações ReactJS focadas em conversão, funis de growth e otimização de performance para aquisição de usuários.',
+                'proj_title': 'Cases Selecionados',
+                'proj_sub': 'Soluções técnicas para problemas reais de negócio.',
+                'case1_role': 'Wellness & Arquitetura',
+                'case1_title': 'HUA App - Migração Offline',
+                'case1_desc': 'Liderança na migração de arquitetura para permitir funcionamento 100% offline. Implementação de sincronização híbrida mantendo autenticação segura via Supabase.',
+                'case2_role': 'Enterprise & Clean Arch',
+                'case2_title': 'ACSAK - Manuais Técnicos',
+                'case2_desc': 'Reconstrução de manuais legados em HTML para uma experiência mobile moderna via Expo. Uso rigoroso de Clean Architecture para testabilidade.',
+                'case3_role': 'Fintech & Escala',
+                'case3_title': 'Nubank - Lending Squad',
+                'case3_desc': 'Atuação no squad de empréstimos impactando 40 milhões de clientes. Participação na migração estratégica para Flutter, melhorando a performance.',
+                'contact_title': 'Vamos Conversar?',
+                'contact_sub': 'Disponível para projetos desafiadores que exigem senioridade.',
+                'footer_loc': 'Baseado em São Paulo, SP'
+            },
+            'en': {
+                'nav_services': 'Services',
+                'nav_cases': 'Work',
+                'nav_exp': 'Experience',
+                'nav_contact': 'Contact',
+                'hero_title': 'High-Level Software <br>Engineering <span>Mobile & Web</span>.',
+                'hero_desc': 'Specialists in React Native, Offline-First Architecture, and Scalable Solutions for startups and large corporations.',
+                'btn_projects': 'View Projects',
+                'btn_talk': 'Get in Touch',
+                'exp_title': 'PROVEN TRACK RECORD AT',
+                'serv_title': 'What We Deliver',
+                'serv_sub': 'Combining over 10 years of technical experience focused on growth and usability.',
+                'serv1_title': 'Mobile Development',
+                'serv1_desc': 'High-performance native apps using React Native and Flutter. Expertise in the Expo ecosystem and complex integrations.',
+                'serv2_title': 'Offline-First Architecture',
+                'serv2_desc': 'Robust systems that work without internet. Local synchronization using SQLite, WatermelonDB, and Clean Architecture.',
+                'serv3_title': 'Web & Growth Engineering',
+                'serv3_desc': 'ReactJS applications focused on conversion, growth funnels, and performance optimization for user acquisition.',
+                'proj_title': 'Selected Cases',
+                'proj_sub': 'Technical solutions for real business problems.',
+                'case1_role': 'Wellness & Architecture',
+                'case1_title': 'HUA App - Offline Migration',
+                'case1_desc': 'Led the architecture migration to enable 100% offline functionality. Implemented hybrid synchronization keeping secure authentication via Supabase.',
+                'case2_role': 'Enterprise & Clean Arch',
+                'case2_title': 'ACSAK - Technical Manuals',
+                'case2_desc': 'Rebuilt legacy HTML manuals into a modern mobile experience via Expo. Rigorous use of Clean Architecture for testability.',
+                'case3_role': 'Fintech & Scale',
+                'case3_title': 'Nubank - Lending Squad',
+                'case3_desc': 'Contributed to the lending squad impacting 40 million customers. Participated in the strategic migration to Flutter, improving performance.',
+                'contact_title': 'Let\'s Talk?',
+                'contact_sub': 'Available for challenging projects requiring seniority.',
+                'footer_loc': 'Based in São Paulo, Brazil'
+            }
+        };
+
+        function setLanguage(lang) {
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    el.innerHTML = translations[lang][key]; 
+                }
+            });
+
+            // Atualiza botões
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            const buttons = document.querySelectorAll('.lang-btn');
+            // Seleção simples para o exemplo:
+            // Assumindo que os primeiros 2 botões são do desktop e os outros 2 do mobile
+            if(lang === 'pt') {
+                buttons.forEach(b => { if(b.innerText === 'PT') b.classList.add('active') });
+            } else {
+                buttons.forEach(b => { if(b.innerText === 'EN') b.classList.add('active') });
+            }
+        }
+    </script>
+</body>
+</html>
